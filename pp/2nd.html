@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report a Concern - NORTH-CARE</title>
+
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: #f3f4f6;
+      color: #333333;
+      line-height: 1.5;
+    }
+
+    /* Header Navbar */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 16px 0;
+      margin-bottom: 30px;
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Left Brand Branding */
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    /* Enlarged Logo */
+    .header-logo {
+      height: 56px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* Enlarged Brand Title */
+    .brand-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: -0.5px;
+    }
+
+    /* Right Navigation Links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #4b5563;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: #111827;
+    }
+
+    .btn-login {
+      background-color: #f2722b;
+      color: white !important;
+      padding: 8px 20px;
+      border-radius: 8px;
+      transition: background-color 0.2s;
+    }
+
+    .btn-login:hover {
+      background-color: #e05e17;
+    }
+
+    /* Page Layout */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto 50px auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Section */
+    .hero-card {
+      background-color: #ebedef;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+
+    .hero-card h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .hero-card p {
+      color: #6b7280;
+      font-size: 15px;
+    }
+
+    /* Main Grid Layout */
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+
+    /* Left Column - Form Card */
+    .form-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 32px;
+    }
+
+    .req-text {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 24px;
+    }
+
+    .asterisk {
+      color: #ef4444;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      outline: none;
+      background-color: #ffffff;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: #f2722b;
+    }
+
+    .form-hint {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 6px;
+    }
+
+    textarea.form-control {
+      height: 120px;
+      resize: vertical;
+    }
+
+    /* File Input Styling */
+    .upload-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .upload-icon {
+      width: 14px;
+      height: 14px;
+      stroke-width: 2.5;
+    }
+
+    .file-upload-box {
+      background-color: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .file-btn {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .file-name {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    .divider {
+      border: 0;
+      height: 1px;
+      background: #e5e7eb;
+      margin: 28px 0;
+    }
+
+    /* Form Actions */
+    .form-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-submit {
+      background-color: #f2722b;
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-submit:hover {
+      background-color: #e05e17;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-cancel {
+      color: #111827;
+      text-decoration: underline;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* Right Column - Side Cards */
+    .side-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .side-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 20px;
+    }
+
+    /* Step List */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 12px;
+      font-size: 13px;
+      color: #6b7280;
+      line-height: 1.4;
+    }
+
+    .step-number {
+      width: 24px;
+      height: 24px;
+      border: 1px solid #d1d5db;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b7280;
+      flex-shrink: 0;
+    }
+
+    .step-item strong {
+      color: #111827;
+    }
+
+    /* Contact Details */
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #f2722b;
+    }
+
+    .contact-info a {
+      color: #f2722b;
+      text-decoration: none;
+    }
+
+    .contact-schedule {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 12px;
+    }
+
+    /* About Text */
+    .about-text {
+      font-size: 13px;
+      color: #6b7280;
+      line-height: 1.6;
+    }
+
+    /* Section reveal animation */
+    .side-card {
+      opacity: 1;
+    }
+
+    .side-card.reveal {
+      animation: revealSection 0.7s ease-out;
+    }
+
+    @keyframes revealSection {
+      0% {
+        opacity: 0;
+        transform: scale(0.6);
+      }
+
+      60% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .grid-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-container {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-container">
+
+      <!-- LEFT SIDE: LOGO & BRAND NAME -->
+      <a href="#" class="header-brand">
+        <img src="logo.png" alt="NORTH-CARE Logo" class="header-logo">
+        <span class="brand-title">NORTH-CARE</span>
+      </a>
+
+      <!-- RIGHT SIDE: NAV LINKS -->
+      <div class="nav-links">
+        <a href="#" onclick="scrollToSection('what-happens'); return false;">
+          How it works
+        </a>
+
+        <a href="#" onclick="scrollToSection('about'); return false;">
+          About
+        </a>
+
+        <a href="#" onclick="scrollToSection('contact'); return false;">
+          Contact
+        </a>
+
+        <a href="1st.html" class="btn-login">
+          Login
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+
+    <!-- HERO -->
+    <div class="hero-card">
+      <h1>Report a concern</h1>
+
+      <p>
+        Report any concern in your barangay — roads, lighting, peace and order,
+        and more. The barangay will review it and notify you of any updates.
+      </p>
+    </div>
+
+
+    <!-- MAIN GRID -->
+    <div class="grid-layout">
+
+      <!-- LEFT COLUMN: FORM -->
+      <div class="form-card">
+
+        <p class="req-text">
+          Fields marked <span class="asterisk">*</span> are required.
+        </p>
+
+
+        <!-- CONCERN FORM -->
+        <form id="concernForm" onsubmit="submitReport(event)">
+
+          <h2 class="section-title">
+            Your information
+          </h2>
+
+
+          <!-- FULL NAME -->
+          <div class="form-group">
+
+            <label>
+              Full name <span class="asterisk">*</span>
+            </label>
+
+            <input
+              type="text"
+              id="reportName"
+              class="form-control"
+              required
+            >
+
+            <div class="form-hint">
+              This is what we'll use in the report.
+            </div>
+
+          </div>
+
+
+          <!-- PHONE -->
+          <div class="form-group">
+
+            <label>
+              Contact number <span class="asterisk">*</span>
+            </label>
+
+            <input
+              type="text"
+              id="reportPhone"
+              class="form-control"
+              placeholder="0917 123 4567"
+              required
+            >
+
+          </div>
+
+
+          <hr class="divider">
+
+
+          <!-- CONCERN -->
+          <h2 class="section-title">
+            Your concern
+          </h2>
+
+
+          <div class="form-group">
+
+            <label>
+              Comments or concern <span class="asterisk">*</span>
+            </label>
+
+            <textarea
+              id="reportConcern"
+              class="form-control"
+              placeholder="Describe what happened — when you noticed it, and the exact location."
+              required
+            ></textarea>
+
+          </div>
+
+
+          <!-- FILE UPLOAD -->
+          <div class="form-group">
+
+            <div class="upload-label">
+
+              <svg
+                class="upload-icon"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"
+                />
+              </svg>
+
+              Upload a photo
+
+            </div>
+
+
+            <div class="file-upload-box">
+
+              <button
+                type="button"
+                class="file-btn"
+                onclick="document.getElementById('fileInput').click()"
+              >
+                Choose File
+              </button>
+
+              <span
+                class="file-name"
+                id="fileName"
+              >
+                No file chosen
+              </span>
+
+              <input
+                type="file"
+                id="fileInput"
+                accept=".jpg,.jpeg,.png"
+                style="display: none;"
+                onchange="updateFileName()"
+              >
+
+            </div>
+
+
+            <div class="form-hint">
+              JPG or PNG, max 5 MB. Optional, but helps with review.
+            </div>
+
+          </div>
+
+
+          <hr class="divider">
+
+
+          <!-- FORM BUTTONS -->
+          <div class="form-actions">
+
+            <button
+              type="submit"
+              class="btn-submit"
+              id="submitButton"
+            >
+              Submit report
+            </button>
+
+            <button
+              type="button"
+              class="btn-cancel"
+              onclick="cancelForm()"
+            >
+              Cancel
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+
+      <!-- RIGHT COLUMN -->
+      <div class="side-column">
+
+
+        <!-- WHAT HAPPENS -->
+        <div class="side-card" id="what-happens">
+
+          <h3>
+            What happens next
+          </h3>
+
+
+          <div class="step-list">
+
+            <div class="step-item">
+
+              <div class="step-number">
+                1
+              </div>
+
+              <div>
+                <strong>Your report is reviewed</strong>
+                by barangay staff within 1 day.
+              </div>
+
+            </div>
+
+
+            <div class="step-item">
+
+              <div class="step-number">
+                2
+              </div>
+
+              <div>
+                <strong>Assigned to the right official</strong>
+                based on the type of concern.
+              </div>
+
+            </div>
+
+
+            <div class="step-item">
+
+              <div class="step-number">
+                3
+              </div>
+
+              <div>
+                <strong>You'll be notified</strong>
+                at the number provided about updates or resolution.
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- CONTACT -->
+        <div class="side-card" id="contact">
+
+          <h3>
+            Prefer to talk?
+          </h3>
+
+          <div class="contact-info">
+
+            <div>
+              (083) 554 0432
+            </div>
+
+            <div>
+              0936 974 2423
+            </div>
+
+            <a href="mailto:hello@northpulse.ph">
+              hello@northpulse.ph
+            </a>
+
+          </div>
+
+          <p class="contact-schedule">
+            Monday to Saturday, 8:00 AM – 5:00 PM.
+          </p>
+
+        </div>
+
+
+        <!-- ABOUT -->
+        <div class="side-card" id="about">
+
+          <h3>
+            About this system
+          </h3>
+
+          <p class="about-text">
+            NORTH-CARE is a barangay reporting platform that helps residents
+            submit concerns quickly, track progress, and receive updates.
+            It connects reports to the right local staff and improves
+            transparency for faster resolution.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- JAVASCRIPT -->
+  <script>
+
+    /* ==========================================
+       SMOOTH SCROLL
+    ========================================== */
+
+    function scrollToSection(id) {
+
+      const el = document.getElementById(id);
+
+      if (el) {
+
+        el.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+
+        // Restart reveal animation
+        el.classList.remove('reveal');
+
+        void el.offsetWidth;
+
+        el.classList.add('reveal');
+      }
+    }
+
+
+    /* ==========================================
+       FILE NAME
+    ========================================== */
+
+    function updateFileName() {
+
+      const fileInput = document.getElementById('fileInput');
+      const fileName = document.getElementById('fileName');
+
+      if (fileInput.files.length > 0) {
+
+        fileName.textContent = fileInput.files[0].name;
+
+      } else {
+
+        fileName.textContent = 'No file chosen';
+
+      }
+    }
+
+
+    /* ==========================================
+       SUBMIT REPORT
+       Sends data to /api/reports
+    ========================================== */
+
+    async function submitReport(event) {
+
+      event.preventDefault();
+
+
+      // Get form values
+      const name = document
+        .getElementById('reportName')
+        .value
+        .trim();
+
+      const phone = document
+        .getElementById('reportPhone')
+        .value
+        .trim();
+
+      const concern = document
+        .getElementById('reportConcern')
+        .value
+        .trim();
+
+      const fileInput = document.getElementById('fileInput');
+      const photo = fileInput.files.length > 0
+        ? fileInput.files[0].name
+        : '';
+
+
+      // Check required fields
+      if (!name || !phone || !concern) {
+
+        alert('Please fill in all required fields.');
+
+        return;
+      }
+
+
+      // Data that will be sent to the API
+      const reportData = {
+
+        name: name,
+
+        phone: phone,
+
+        concern: concern,
+
+        photo: photo
+
+      };
+
+
+      // Disable button while submitting
+      const submitButton =
+        document.getElementById('submitButton');
+
+      submitButton.disabled = true;
+
+      submitButton.textContent = 'Submitting...';
+
+
+      try {
+
+        // Send data to backend
+        const response = await fetch('/api/reports', {
+
+          method: 'POST',
+
+          headers: {
+            'Content-Type': 'application/json'
+          },
+
+          body: JSON.stringify(reportData)
+
+        });
+
+
+        // Successful response
+        if (response.ok) {
+
+          alert(
+            'Your concern has been successfully submitted to Barangay North!'
+          );
+
+
+          // Reset form
+          document
+            .getElementById('concernForm')
+            .reset();
+
+
+          // Reset file name
+          document
+            .getElementById('fileName')
+            .textContent = 'No file chosen';
+
+
+        } else {
+
+          // Server returned an error
+          alert(
+            'Failed to submit report. Please try again.'
+          );
+
+        }
+
+
+      } catch (err) {
+
+        // Connection/server error
+        console.error(
+          'Error submitting report:',
+          err
+        );
+
+        alert(
+          'Unable to connect to the server. Please try again.'
+        );
+
+      }
+
+
+      // Enable button again
+      submitButton.disabled = false;
+
+      submitButton.textContent = 'Submit report';
+
+    }
+
+
+    /* ==========================================
+       CANCEL FORM
+    ========================================== */
+
+    function cancelForm() {
+
+      window.location.href = '1st.html';
+
+    }
+
+  </script>
+
+</body>
+</html>

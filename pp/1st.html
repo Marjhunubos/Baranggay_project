@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NORTH-CARE | Login</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --orange:#ED7D31;
+    --orange-dark:#D96A20;
+    --bg:#F4F5F6;
+    --card:#FFFFFF;
+    --ink:#1F2430;
+    --gray:#6B7280;
+    --gray-light:#9CA3AF;
+    --border:#DCDFE3;
+    --field-bg:#F7F8F9;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.wrap{
+    width:100%;
+    max-width:420px;
+}
+
+.card{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:30px 26px;
+    box-shadow:0 8px 24px rgba(0,0,0,.04);
+}
+
+/* BRAND HEADER - Logo on the Left side */
+.brand-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.brand-logo {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.card h1{
+    font-size:24px;
+    font-weight:700;
+    color:var(--ink);
+    letter-spacing: -0.5px;
+}
+
+.card .lede{
+    text-align:center;
+    color:var(--gray);
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:25px;
+}
+
+.field{
+    margin-bottom:18px;
+}
+
+.field-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:7px;
+}
+
+.field label{
+    font-size:13px;
+    font-weight:600;
+}
+
+.forgot{
+    text-decoration:none;
+    color:var(--orange);
+    font-size:12px;
+    font-weight:600;
+}
+
+.forgot:hover{
+    text-decoration:underline;
+}
+
+input[type="email"],
+input[type="password"]{
+    width:100%;
+    padding:13px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    font-size:14px;
+    outline:none;
+    transition:.2s;
+}
+
+input:focus{
+    border-color:var(--orange);
+    box-shadow:0 0 0 3px rgba(237,125,49,.18);
+}
+
+.checkbox-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:var(--field-bg);
+    margin-bottom:20px;
+}
+
+.checkbox-row input{
+    accent-color:var(--orange);
+}
+
+.checkbox-row span{
+    font-size:13px;
+}
+
+.login-btn{
+    width:100%;
+    padding:13px;
+    background:var(--orange);
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.login-btn:hover{
+    background:var(--orange-dark);
+}
+
+hr{
+    border:none;
+    border-top:1px solid var(--border);
+    margin:22px 0 16px;
+}
+
+.signup-note{
+    text-align:center;
+    color:var(--gray);
+    font-size:13px;
+    line-height:1.6;
+}
+
+.signup-note a{
+    color:var(--orange);
+    text-decoration:none;
+    font-weight:600;
+}
+
+.signup-note a:hover{
+    text-decoration:underline;
+}
+
+@media(max-width:480px){
+    .card{
+        padding:24px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+    <div class="card">
+
+        <!-- LOGO ON LEFT & TITLE ON RIGHT -->
+        <div class="brand-header">
+            <img src="logo.png" alt="NORTH-CARE Logo" class="brand-logo">
+            <h1>NORTH-CARE</h1>
+        </div>
+
+        <p class="lede">
+            Submit Your Concern & Stay Updated
+        </p>
+
+        <div class="field">
+            <div class="field-head">
+                <label for="email">Email Address</label>
+            </div>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                autocomplete="email">
+        </div>
+
+        <div class="field">
+            <div class="field-head">
+                <label for="password">Password</label>
+                <a href="#" class="forgot">Forgot password?</a>
+            </div>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                autocomplete="current-password">
+        </div>
+
+        <div class="checkbox-row">
+            <input type="checkbox" id="remember" checked>
+            <label for="remember">Keep me signed in on this device</label>
+        </div>
+
+        <button class="login-btn" onclick="handleLogin()">
+            Login
+        </button>
+
+        <hr>
+
+        <p class="signup-note">
+            Your voice matters.
+            <a href="2nd.html">Submit your concern</a> and let your Barangay take action.
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+    // Default account (not shown in the fields — type it yourself)
+    const DEFAULT_EMAIL = "admin@gmail.com";
+    const DEFAULT_PASSWORD = "123";
+
+    function handleLogin() {
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+
+        if (email === DEFAULT_EMAIL && password === DEFAULT_PASSWORD) {
+            // Mark the user as logged in so 3rd.html can be accessed
+            sessionStorage.setItem('isLoggedIn', 'true');
+            // Redirect to your next page after successful login
+            window.location.href = '3rd.html';
+        } else {
+            alert('Invalid email or password. Please try again.');
+        }
+    }
+</script>
+
+</body>
+</html>

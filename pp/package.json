@@ -1,0 +1,7 @@
+{
+  "name": "barangay-north-care",
+  "version": "1.0.0",
+  "dependencies": {
+    "redis": "^6.1.0"
+  }
+}
